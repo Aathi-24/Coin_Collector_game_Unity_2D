@@ -1,1 +1,93 @@
 #PlayerScript
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public Rigidbody2D rb;
+    public float Speed = 10f;
+    public float JumpForce = 5f;
+
+    public int Coins = 0;
+    
+    public Animator Anim;
+    public float xInput;
+    public bool isFacingRight = true;
+    public Transform Character;
+    
+    public float groundCheckDistance = 1.5f;
+    public bool isOnGround;
+    public LayerMask GroundMask;
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        HandleInput();
+        HandleMovement();
+        HandleAnimations();
+        HandleFlip();
+        HandleCollision();
+    }
+
+
+    void HandleInput()
+    {
+        xInput = Input.GetAxis("Horizontal");
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            Jump();
+        }
+    }
+
+    void Jump()
+    {
+        if(isOnGround)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, JumpForce);
+        }
+    }
+
+    void HandleAnimations()
+    {
+        bool isMoving = rb.linearVelocity.x != 0;
+        Anim.SetBool("isMoving", isMoving);
+        float verticalThreshold = 0.1f;
+        bool isJump = Mathf.Abs(rb.linearVelocity.y) > verticalThreshold;
+        Anim.SetBool("isJump", isJump);
+    }
+
+    void HandleMovement()
+    {
+        rb.linearVelocity = new Vector2(xInput * Speed, rb.linearVelocity.y);
+
+    }
+
+    void HandleFlip()
+    {
+        if(rb.linearVelocity.x > 0 && !isFacingRight)
+        {
+            Flip();
+        }
+        else if(rb.linearVelocity.x < 0 && isFacingRight)
+        {
+            Flip();
+        }
+    }
+
+    void Flip()
+    {
+        isFacingRight = !isFacingRight;
+        Character.Rotate(0, 180, 0);
+    }
+
+    void HandleCollision()
+    {
+        isOnGround = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, GroundMask);
+    }
+}
