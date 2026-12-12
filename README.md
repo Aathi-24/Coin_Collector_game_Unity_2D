@@ -2,8 +2,6 @@
 
 A 2D platformer game built in **Unity** and **C#** where players control a knight navigating platforms, avoiding hazards, and collecting coins across levels.
 
-> **Note:** I could not access the internal contents of the `Scrips` or `Game File` folders directly from the repository view, so the gameplay mechanics and controls below are inferred from the repository name and build folders (`KnightPlatformer_Data`). You can adjust the controls, Unity version, and specific features to match your exact setup.
-
 ---
 
 ## 🎮 Overview & Features
